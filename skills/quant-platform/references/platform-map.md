@@ -27,18 +27,20 @@ data path or external stream is healthy.
 
 ## Data-flow orientation
 
-The normal direction is:
+The broad direction is:
 
 ```text
-market/broker sources -> Tickrake -> local and archive/published data
-                       -> Tractatus and research consumers
-                       -> Options Monitor and operational views
+independent market/reference sources -> Tickrake -> local Parquet and logs
+Tickrake completed local files -> Tractatus -> AWS S3 + Glue/Iceberg lakehouse
+Tractatus historical interface -> research and trading-support consumers
 
-quant-infra supplies runtime services, storage, and observability around the flow.
+quant-infra supplies runtime services, storage, and observability around these flows.
 ```
 
+See [platform-architecture.md](platform-architecture.md) for the component
+ownership and boundaries, including MinIO, databases, MLflow, and observability.
 Treat published data/indexes/manifests as consumer contracts. Do not make a
-consumer depend on Tickrake's private SQLite database or unversioned internal
+consumer depend on Tickrake's private database or unversioned internal
 filesystem layout without an explicit, current contract.
 
 ## Refresh checklist

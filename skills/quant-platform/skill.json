@@ -1,10 +1,10 @@
 {
   "name": "quant-platform",
-  "version": "0.1.1",
-  "hash": "sha256:cea9ee671545859d09c843942c7987aba6b7a052ee6cb59fd4eb14edfc275e69",
+  "version": "0.1.2",
+  "hash": "sha256:f8cd5a1d4c06d3e32638a76efc69de74667dbc9b26c0a909ba5ae2476eeaf6e4",
   "dependencies": [],
   "created": "2026-09-21T12:46:25.930792",
-  "updated": "2026-09-21T14:24:45.695368",
+  "updated": "2026-10-17T17:20:41.397675",
   "author": "agent",
   "description": "quant-platform skill"
 }

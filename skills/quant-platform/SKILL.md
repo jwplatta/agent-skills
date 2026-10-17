@@ -13,12 +13,20 @@ platform context changes the implementation or deployment decision.
 
 ## Core model
 
-`quant-infra` is the runtime and integration entry point. Tickrake ingests and
-publishes market data; research consumers read published outputs rather than
-Tickrake internals. `schwab_rb` owns the shared Schwab API and streaming-client
-library used by Tickrake. Keep application code, runtime wiring, and consumer
-code in their owning repositories. Do not turn a local deployment detail into
-a producer or consumer contract.
+`quant-infra` is the runtime and integration entry point. Tickrake collects and
+compacts data from independent providers; Tractatus publishes historical files
+to the AWS Iceberg lakehouse and provides the research-facing historical data
+interface. `schwab_rb` is only the Schwab REST/streaming client used by
+Tickrake's Schwab integration; IBKR and other providers connect independently.
+Keep application code, runtime wiring, and consumer code in their owning
+repositories. Do not turn a local deployment detail into a producer or
+consumer contract.
+
+Read [references/platform-architecture.md](references/platform-architecture.md)
+for the current component responsibilities, data paths, storage boundaries,
+and operational caveats. Treat it as an orientation guide: verify implementation
+and active provider configuration before asserting that an optional integration
+or consumer path is live.
 
 The current repository map is in [references/platform-map.md](references/platform-map.md).
 It is a discovery guide, not a complete inventory or an immutable source of
