@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tractatus"
+  short_description: "Query lakehouse/MinIO market data, fetch IBKR candles, and run options analytics"
+  default_prompt: "Use $tractatus to access market data, operate the Tractatus CLI, or compute options analytics."

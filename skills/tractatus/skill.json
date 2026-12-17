@@ -1,0 +1,10 @@
+{
+  "name": "tractatus",
+  "version": "0.1.0",
+  "hash": "sha256:2500c8837b91d3d0f76682e79fcbc24544ea17dbfc1a6980b56a26d23d9835b7",
+  "dependencies": [],
+  "created": "2026-12-16T19:45:43.058630",
+  "updated": "2026-12-16T19:45:43.068707",
+  "author": "agent",
+  "description": "tractatus skill"
+}
